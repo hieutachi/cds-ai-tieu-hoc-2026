@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Điều hành 2 Cơ sở sau sắp xếp · TH Chu Văn An Xanh (Module 3 DEMO)</title>
+  <style>
+    :root { --bg:#f4f7fb; --card:#fff; --navy:#0d233a; --teal:#0e766e; --cobalt:#1d63ac; --amber:#d97706; --red:#b91c1c; --muted:#64748b; --border:#dbe3ee; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; background:var(--bg); color:#1e293b; }
+    header { background:linear-gradient(135deg,#0d233a 0%,#154166 55%,#0e766e 100%); color:#fff; padding:22px 20px; }
+    .wrap { max-width:1120px; margin:0 auto; padding:20px 16px 52px; }
+    h1 { margin:0 0 6px; font-size:21px; }
+    .sub { opacity:.92; font-size:13.8px; }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+    .tab { border:1px solid var(--border); background:#fff; padding:9px 16px; border-radius:10px; font-weight:700; cursor:pointer; color:#1e293b; }
+    .tab.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-bottom:18px; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    .kpi small { color:var(--muted); font-weight:600; display:block; }
+    .kpi strong { font-size:24px; color:var(--navy); display:block; margin:4px 0; }
+    .tag { display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:700; }
+    .ok { background:#dcfce7; color:#166534; }
+    .warn { background:#fef3c7; color:#92400e; }
+    .bad { background:#fee2e2; color:#991b1b; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:18px; }
+    .card h2 { margin:0 0 12px; font-size:17px; color:var(--navy); }
+    table { width:100%; border-collapse:collapse; font-size:13.8px; }
+    th, td { padding:10px 8px; border-bottom:1px solid #e2e8f0; text-align:left; }
+    th { background:#f8fafc; color:var(--navy); }
+    .bar-bg { background:#e2e8f0; height:10px; border-radius:999px; overflow:hidden; min-width:85px; }
+    .bar-fill { height:100%; background:var(--teal); }
+    .bar-fill.warn { background:var(--amber); }
+    .bar-fill.bad { background:var(--red); }
+    .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="max-width:1120px;margin:0 auto;">
+      <h1>Dashboard Hiệu trưởng sau sắp xếp · Trường TH Chu Văn An Xanh (Phường Mới)</h1>
+      <div class="sub">Quản trị 2 cơ sở (42 lớp · 1.540 HS · 100% Bán trú) · Quản trị 2 tuyến: UBND Phường mới &amp; Sở GD&amp;ĐT (Dữ liệu 100% giả lập)</div>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="tabs">
+      <button class="tab active" onclick="setCampus('all', this)">🏫 Toàn trường (42 lớp · 2 Cơ sở)</button>
+      <button class="tab" onclick="setCampus('cs1', this)">🏢 Cơ sở 1 — Trụ sở chính (28 lớp)</button>
+      <button class="tab" onclick="setCampus('cs2', this)">🏫 Cơ sở 2 — Điểm trường mới (14 lớp)</button>
+    </div>
+
+    <div class="kpis" id="kpiRow"></div>
+
+    <div class="card">
+      <h2>So sánh tiến độ 5 Tổ khối theo Cơ sở (Dữ liệu 100% ẩn danh)</h2>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr><th>Cơ sở</th><th>Khối</th><th>Số lớp</th><th>Sĩ số</th><th>Suất bán trú</th><th>Lệch suất/tuần</th><th>Học bạ số TT 27</th><th>HS cần phụ đạo</th><th>Cảnh báo</th></tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>Dự báo Tuyển sinh lớp 1 theo địa bàn Phường mới (Cấp độ 3)</h2>
+        <table>
+          <thead><tr><th>Tổ dân phố mới</th><th>Năm trước</th><th>Dự kiến năm tới</th><th>Biến động</th></tr></thead>
+          <tbody>
+            <tr><td>TDP 01 – 04 (Địa bàn cũ)</td><td>218</td><td>224</td><td><span class="tag ok">+6 HS</span></td></tr>
+            <tr><td>TDP 05 – 06 (Sáp nhập mới)</td><td>82</td><td>190</td><td><span class="tag bad">+108 HS (+3 lớp!)</span></td></tr>
+            <tr><td><strong>Tổng dự kiến Khối 1</strong></td><td><strong>300</strong></td><td><strong>414</strong></td><td><span class="tag warn">+114 HS (Cần +3 phòng)</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>3 Quyết định Hiệu trưởng cần ký ngay đầu tuần (Cấp độ 4)</h2>
+        <ol style="margin:0;padding-left:18px;line-height:1.6;">
+          <li><strong>Đồng bộ ngay Cơ sở 2:</strong> Áp dụng Form chốt suất bán trú 08:15 (cắt lệch 14 suất/tuần) &amp; cử 2 GV trẻ Cơ sở 1 sang hỗ trợ ký Học bạ số Khối 4–5 tại Cơ sở 2.</li>
+          <li><strong>Tờ trình gửi UBND Phường mới:</strong> Trích bảng dự báo +108 trẻ lớp 1 ở TDP 05–06 để đề xuất bổ sung 3 phòng học &amp; mở rộng bếp ăn Cơ sở 2.</li>
+          <li><strong>Báo cáo chuyên môn gửi Sở GD&amp;ĐT:</strong> Kế hoạch phụ đạo nhóm 41 HS (ẩn danh mã lớp) &amp; hoàn tất rà soát địa danh phường mới trên 100% Học bạ số.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <script>
+    const ROWS = [
+      { c:'cs1', cn:'Cơ sở 1', g:'Khối 1', cls:5, hs:185, bt:178, diff:0, hbs:95, pd:5, st:'ok', note:'Ổn định' },
+      { c:'cs1', cn:'Cơ sở 1', g:'Khối 2', cls:6, hs:224, bt:214, diff:0, hbs:96, pd:4, st:'ok', note:'Ổn định' },
+      { c:'cs1', cn:'Cơ sở 1', g:'Khối 3', cls:6, hs:222, bt:210, diff:1, hbs:92, pd:4, st:'ok', note:'Ổn định' },
+      { c:'cs1', cn:'Cơ sở 1', g:'Khối 4', cls:5, hs:185, bt:172, diff:1, hbs:84, pd:5, st:'ok', note:'Tốt' },
+      { c:'cs1', cn:'Cơ sở 1', g:'Khối 5', cls:6, hs:220, bt:204, diff:0, hbs:88, pd:5, st:'ok', note:'Đang soát Đề án 06' },
+      { c:'cs2', cn:'Cơ sở 2', g:'Khối 1', cls:3, hs:110, bt:104, diff:3, hbs:78, pd:6, st:'warn', note:'6 HS cần rèn đọc-viết' },
+      { c:'cs2', cn:'Cơ sở 2', g:'Khối 2', cls:3, hs:108, bt:101, diff:2, hbs:82, pd:3, st:'ok', note:'Ổn định' },
+      { c:'cs2', cn:'Cơ sở 2', g:'Khối 3', cls:3, hs:106, bt:98,  diff:3, hbs:74, pd:2, st:'warn', note:'Chưa chốt Form 08:15' },
+      { c:'cs2', cn:'Cơ sở 2', g:'Khối 4', cls:3, hs:104, bt:95,  diff:4, hbs:62, pd:5, st:'bad', note:'Học bạ số chậm + lệch suất' },
+      { c:'cs2', cn:'Cơ sở 2', g:'Khối 5', cls:2, hs:76,  bt:72,  diff:2, hbs:68, pd:2, st:'warn', note:'Cập nhật địa danh mới' }
+    ];
+
+    function setCampus(code, btn) {
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const list = code === 'all' ? ROWS : ROWS.filter(r => r.c === code);
+      const cls = list.reduce((s, r) => s + r.cls, 0);
+      const hs = list.reduce((s, r) => s + r.hs, 0);
+      const bt = list.reduce((s, r) => s + r.bt, 0);
+      const diff = list.reduce((s, r) => s + r.diff, 0);
+      const hbs = Math.round(list.reduce((s, r) => s + r.hbs, 0) / list.length);
+      const pd = list.reduce((s, r) => s + r.pd, 0);
+
+      document.getElementById('kpiRow').innerHTML = `
+        <div class="kpi"><small>Quy mô đang xem</small><strong>${cls} lớp · ${hs.toLocaleString('vi-VN')} HS</strong><span class="tag ok">Bán trú: ${bt.toLocaleString('vi-VN')} suất</span></div>
+        <div class="kpi"><small>Tiến độ Học bạ số TT 27</small><strong>${hbs}%</strong><span class="tag ${hbs >= 85 ? 'ok' : 'warn'}">${hbs >= 85 ? 'Đạt tiến độ' : 'Cần hỗ trợ Cơ sở 2'}</span></div>
+        <div class="kpi"><small>Lệch suất ăn bán trú / tuần</small><strong>${diff} suất</strong><span class="tag ${diff <= 2 ? 'ok' : 'bad'}">${diff <= 2 ? 'Kiểm soát tốt' : 'Cần bật Form 08:15 ngay'}</span></div>
+        <div class="kpi"><small>HS cần hỗ trợ Toán–TV</small><strong>${pd} HS</strong><span class="tag warn">Ẩn danh 100% mã lớp</span></div>
+      `;
+
+      document.getElementById('tbody').innerHTML = list.map(r => `
+        <tr>
+          <td><strong>${r.cn}</strong></td>
+          <td>${r.g}</td>
+          <td>${r.cls}</td>
+          <td>${r.hs}</td>
+          <td>${r.bt}</td>
+          <td><span class="tag ${r.diff === 0 ? 'ok' : (r.diff <= 2 ? 'warn' : 'bad')}">${r.diff}</span></td>
+          <td>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="bar-bg"><div class="bar-fill ${r.hbs < 70 ? 'bad' : (r.hbs < 85 ? 'warn' : '')}" style="width:${r.hbs}%"></div></div>
+              <span>${r.hbs}%</span>
+            </div>
+          </td>
+          <td>${r.pd}</td>
+          <td><span class="tag ${r.st}">${r.note}</span></td>
+        </tr>
+      `).join('');
+    }
+    setCampus('all');
+  </script>
+</body>
+</html>

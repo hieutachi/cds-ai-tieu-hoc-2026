@@ -73,10 +73,10 @@
         ${p.goal ? `<div class="callout info"><strong>Mục tiêu của bạn:</strong> ${H.esc(p.goal)}</div>` : ''}
 
         <div class="actions">
-          <a class="btn primary" href="#demo-zip">📦 Tải Folder DEMO Trợ lý số (6 Khối ZIP) →</a>
-          <a class="btn" href="#primary-lab">6 Bài Thực hành AI Tiểu học</a>
-          <a class="btn" href="#assistant/prompts">12 Prompt Hiệu trưởng TH (Copy 1 chạm)</a>
-          <a class="btn" href="#assistant">Trợ lý Hiệu trưởng TH (7 ngăn)</a>
+          <a class="btn primary" href="#module-3">✨ Module 3: AI Quản trị sau sắp xếp (DEMO + AI Skills) →</a>
+          <a class="btn" href="#demo-zip">📦 Tải 6 Khối DEMO ZIP</a>
+          <a class="btn" href="#assistant/prompts">12 Prompt Hiệu trưởng TH</a>
+          <a class="btn" href="#assistant">Trợ lý HT (7 ngăn)</a>
         </div>
       </section>
 
@@ -95,15 +95,15 @@
       </section>
 
       <section class="bento-strip" aria-label="Truy cập nhanh công cụ Hiệu trưởng Tiểu học">
+        <a class="bento-tile" href="#module-3">
+          <span class="bento-icon" aria-hidden="true">✨</span>
+          <strong>Module 3 · Quản trị sau sắp xếp</strong>
+          <span>4 Gói DEMO ZIP (NotebookLM, 2 tuyến, Dashboard 2 cơ sở) &amp; Xưởng đóng gói 4 AI Skills</span>
+        </a>
         <a class="bento-tile" href="#demo-zip">
           <span class="bento-icon" aria-hidden="true">📦</span>
           <strong>Kho DEMO Trợ lý số (6 ZIP)</strong>
           <span>Tải từng Khối nhiệm vụ (DOCX, XLSX, CSV, Dashboard HTML) thả vào AI DEMO ngay</span>
-        </a>
-        <a class="bento-tile" href="#primary-lab">
-          <span class="bento-icon" aria-hidden="true">🧪</span>
-          <strong>Thực hành AI Tiểu học (6 Bài)</strong>
-          <span>Cầm tay chỉ việc trên Case TH Chu Văn An Xanh (40 lớp, bán trú) — làm được ngay trên điện thoại</span>
         </a>
         <a class="bento-tile" href="#assistant/prompts">
           <span class="bento-icon" aria-hidden="true">📋</span>
