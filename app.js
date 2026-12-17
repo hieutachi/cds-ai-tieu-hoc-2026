@@ -12,6 +12,7 @@
 
     const activeHref = '#' + (
       session ? 'catalog' :
+      route.startsWith('demo-zip') ? 'demo-zip' :
       route.startsWith('primary-lab') ? 'primary-lab' :
       route.startsWith('assistant') ? 'assistant' :
       route
@@ -26,6 +27,8 @@
       view.innerHTML = '<section class="panel"><h1>Chưa nạp được dữ liệu khóa học</h1><p>Hãy mở tệp <code>index.html</code> trong thư mục đầy đủ có tệp <code>course.js</code>.</p></section>';
     } else if (session) {
       H.reader(view, session);
+    } else if (route === 'demo-zip') {
+      H.demoZip(view);
     } else if (route === 'primary-lab' || route.startsWith('primary-lab/')) {
       const subId = route.includes('/') ? route.split('/')[1] : '';
       H.primaryLab(view, subId);

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Điều hành Hiệu trưởng · TH Chu Văn An Xanh (DEMO)</title>
+  <style>
+    :root { --bg:#f4f7fb; --card:#fff; --navy:#103c60; --teal:#0f766e; --amber:#d97706; --red:#b91c1c; --muted:#64748b; --border:#dbe3ee; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; background:var(--bg); color:#1e293b; }
+    header { background:linear-gradient(135deg,#103c60,#0f766e); color:#fff; padding:22px 24px; }
+    .wrap { max-width:1100px; margin:0 auto; padding:20px 16px 48px; }
+    h1 { margin:0 0 6px; font-size:22px; }
+    .sub { opacity:.9; font-size:14px; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-bottom:20px; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    .kpi small { color:var(--muted); font-weight:600; display:block; }
+    .kpi strong { font-size:24px; color:var(--navy); display:block; margin:4px 0; }
+    .tag { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:700; }
+    .ok { background:#dcfce7; color:#166534; }
+    .warn { background:#fef3c7; color:#92400e; }
+    .bad { background:#fee2e2; color:#991b1b; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:18px; }
+    .card h2 { margin:0 0 12px; font-size:17px; color:var(--navy); }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th, td { padding:10px 8px; border-bottom:1px solid #e2e8f0; text-align:left; }
+    th { background:#f8fafc; color:var(--navy); }
+    .bar-bg { background:#e2e8f0; height:10px; border-radius:999px; overflow:hidden; min-width:90px; }
+    .bar-fill { height:100%; background:var(--teal); }
+    .bar-fill.amber { background:var(--amber); }
+    .filter-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+    button { border:1px solid var(--border); background:#fff; padding:7px 14px; border-radius:8px; cursor:pointer; font-weight:600; }
+    button.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="max-width:1100px;margin:0 auto;">
+      <h1>Dashboard Điều hành Hiệu trưởng · Trường Tiểu học Chu Văn An Xanh (Dữ liệu giả lập 100%)</h1>
+      <div class="sub">40 lớp · 1.480 HS · 72 CBGVNV · 100% Bán trú · Mục tiêu nâng hạng QĐ 4725 từ Mức 2 → Mức 3</div>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="kpis">
+      <div class="kpi"><small>Tiến độ Học bạ số (TT 27/2020)</small><strong>84,5%</strong><span class="tag warn">Khối 4 &amp; 5 cần đôn đốc ký số</span></div>
+      <div class="kpi"><small>Suất ăn Bán trú hôm nay</small><strong>1.386 / 1.390</strong><span class="tag ok">Lệch 0 suất · Chốt trước 08:15</span></div>
+      <div class="kpi"><small>HS cần hỗ trợ Toán–Tiếng Việt</small><strong>38 HS (2,6%)</strong><span class="tag warn">Tập trung Khối 1 &amp; Khối 4</span></div>
+      <div class="kpi"><small>Tự đánh giá QĐ 4725</small><strong>Mức 2 (78/100)</strong><span class="tag bad">Cần gỡ 3 tiêu chí để lên Mức 3</span></div>
+    </div>
+
+    <div class="card">
+      <h2>Theo dõi 5 Tổ khối (Dữ liệu ẩn danh — Không hiển thị tên học sinh)</h2>
+      <div class="filter-row">
+        <button class="active" onclick="filterGrade('all', this)">Tất cả 5 khối</button>
+        <button onclick="filterGrade('warn', this)">Chỉ xem khối cần hỗ trợ</button>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Tổ khối</th><th>Số lớp</th><th>Sĩ số</th><th>Bán trú</th><th>Tiến độ Học bạ số</th><th>HS cần phụ đạo</th><th>GV đạt chuẩn TT 18</th><th>Cảnh báo Hiệu trưởng</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3 Quyết định Hiệu trưởng cần xử lý ngay tuần này (Gợi ý từ dữ liệu)</h2>
+      <ol>
+        <li><strong>Hỗ trợ Khối 4 &amp; Khối 5 ký Học bạ số:</strong> Điều phối 2 GV trẻ "Bạn đồng hành số" kèm trực tiếp 6 GV lớn tuổi trong 15 phút sinh hoạt tổ thứ Tư.</li>
+        <li><strong>Phụ đạo nhóm 38 HS (ẩn danh theo mã lớp):</strong> Giao Phó HT Chuyên môn duyệt kế hoạch kèm đọc–viết cho 11 em Khối 1 và giải toán có lời văn cho 10 em Khối 4.</li>
+        <li><strong>Chốt Quy chế Luật 91/2025/QH15 &amp; 1 kênh Zalo:</strong> Ban hành ngay tuần này để gỡ tiêu chí An toàn thông tin trên bảng chấm QĐ 4725.</li>
+      </ol>
+    </div>
+  </div>
+  <script>
+    const DATA = [
+      { g:'Khối 1', cls:8, hs:296, bt:'284 (96%)', hbs:92, pd:11, gv:'14/15', st:'warn', note:'11 HS cần rèn đọc-viết' },
+      { g:'Khối 2', cls:8, hs:304, bt:'289 (95%)', hbs:95, pd:6,  gv:'15/15', st:'ok',   note:'Ổn định' },
+      { g:'Khối 3', cls:8, hs:296, bt:'278 (94%)', hbs:88, pd:5,  gv:'13/14', st:'ok',   note:'Ổn định' },
+      { g:'Khối 4', cls:8, hs:288, bt:'265 (92%)', hbs:72, pd:10, gv:'10/14', st:'warn', note:'Học bạ số chậm (4 GV lớn tuổi)' },
+      { g:'Khối 5', cls:8, hs:296, bt:'270 (91%)', hbs:75, pd:6,  gv:'11/14', st:'warn', note:'Cần rà soát Đề án 06 chuyển cấp' }
+    ];
+    function draw(mode) {
+      const list = mode === 'warn' ? DATA.filter(x => x.st === 'warn') : DATA;
+      document.getElementById('rows').innerHTML = list.map(x => `
+        <tr>
+          <td><strong>${x.g}</strong></td>
+          <td>${x.cls}</td>
+          <td>${x.hs}</td>
+          <td>${x.bt}</td>
+          <td>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="bar-bg"><div class="bar-fill ${x.hbs < 80 ? 'amber' : ''}" style="width:${x.hbs}%"></div></div>
+              <span>${x.hbs}%</span>
+            </div>
+          </td>
+          <td>${x.pd} HS</td>
+          <td>${x.gv}</td>
+          <td><span class="tag ${x.st === 'ok' ? 'ok' : 'warn'}">${x.note}</span></td>
+        </tr>
+      `).join('');
+    }
+    function filterGrade(mode, btn) {
+      document.querySelectorAll('.filter-row button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      draw(mode);
+    }
+    draw('all');
+  </script>
+</body>
+</html>

@@ -73,10 +73,10 @@
         ${p.goal ? `<div class="callout info"><strong>Mục tiêu của bạn:</strong> ${H.esc(p.goal)}</div>` : ''}
 
         <div class="actions">
-          <a class="btn primary" href="#primary-lab">Mở 6 Bài Thực hành AI Tiểu học →</a>
+          <a class="btn primary" href="#demo-zip">📦 Tải Folder DEMO Trợ lý số (6 Khối ZIP) →</a>
+          <a class="btn" href="#primary-lab">6 Bài Thực hành AI Tiểu học</a>
           <a class="btn" href="#assistant/prompts">12 Prompt Hiệu trưởng TH (Copy 1 chạm)</a>
           <a class="btn" href="#assistant">Trợ lý Hiệu trưởng TH (7 ngăn)</a>
-          <a class="btn" href="#${nextSession.id}">Học tiếp: Buổi ${nextSession.session}</a>
         </div>
       </section>
 
@@ -95,25 +95,25 @@
       </section>
 
       <section class="bento-strip" aria-label="Truy cập nhanh công cụ Hiệu trưởng Tiểu học">
+        <a class="bento-tile" href="#demo-zip">
+          <span class="bento-icon" aria-hidden="true">📦</span>
+          <strong>Kho DEMO Trợ lý số (6 ZIP)</strong>
+          <span>Tải từng Khối nhiệm vụ (DOCX, XLSX, CSV, Dashboard HTML) thả vào AI DEMO ngay</span>
+        </a>
         <a class="bento-tile" href="#primary-lab">
           <span class="bento-icon" aria-hidden="true">🧪</span>
           <strong>Thực hành AI Tiểu học (6 Bài)</strong>
           <span>Cầm tay chỉ việc trên Case TH Chu Văn An Xanh (40 lớp, bán trú) — làm được ngay trên điện thoại</span>
-        </a>
-        <a class="bento-tile" href="#assistant/tools">
-          <span class="bento-icon" aria-hidden="true">🛠️</span>
-          <strong>Công cụ dùng ngay (3 tiện ích)</strong>
-          <span>Ẩn danh HS trước khi hỏi AI · Sổ báo cáo khẩn &amp; Đảng bộ · Tính nhanh suất ăn Bán trú</span>
         </a>
         <a class="bento-tile" href="#assistant/prompts">
           <span class="bento-icon" aria-hidden="true">📋</span>
           <strong>12 Prompt Hiệu trưởng TH</strong>
           <span>Báo cáo khẩn, Nghị quyết Đảng bộ/Chi bộ, Nhận xét TT 27/2020, Thu chi bán trú, Đề án 2026–2030</span>
         </a>
-        <a class="bento-tile" href="#assistant/sops">
-          <span class="bento-icon" aria-hidden="true">🛡️</span>
-          <strong>6 Quy trình &amp; Pháp lý 2026</strong>
-          <span>Quản lý Zalo phụ huynh an toàn, Luật 91/2025, Bồi dưỡng GV lớn tuổi (TT 18/2026) &amp; TT 02/2025</span>
+        <a class="bento-tile" href="#assistant/tools">
+          <span class="bento-icon" aria-hidden="true">🛠️</span>
+          <strong>Trợ lý &amp; 3 Công cụ dùng ngay</strong>
+          <span>Ẩn danh HS Luật 91/2025 · Sổ báo cáo khẩn &amp; Đảng bộ · Tính nhanh suất ăn Bán trú</span>
         </a>
       </section>
 
