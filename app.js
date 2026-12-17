@@ -14,7 +14,7 @@
       session ? 'catalog' :
       route.startsWith('module-3') ? 'module-3' :
       route.startsWith('demo-zip') ? 'demo-zip' :
-      route.startsWith('primary-lab') ? 'primary-lab' :
+      (route.startsWith('primary-lab') || route.startsWith('huong-dan')) ? 'primary-lab' :
       route.startsWith('assistant') ? 'assistant' :
       route
     );
@@ -31,6 +31,8 @@
     } else if (route === 'module-3' || route.startsWith('module-3/')) {
       const tab = route.includes('/') ? route.split('/')[1] : '';
       H.module3(view, tab);
+    } else if (route === 'huong-dan' || route.startsWith('huong-dan/')) {
+      H.practice(view, route.split('/')[1]);
     } else if (route === 'demo-zip') {
       H.demoZip(view);
     } else if (route === 'primary-lab' || route.startsWith('primary-lab/')) {

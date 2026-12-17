@@ -73,7 +73,8 @@
         ${p.goal ? `<div class="callout info"><strong>Mục tiêu của bạn:</strong> ${H.esc(p.goal)}</div>` : ''}
 
         <div class="actions">
-          <a class="btn primary" href="#module-3">✨ Module 3: AI Quản trị sau sắp xếp (DEMO + AI Skills) →</a>
+          <a class="btn primary" href="#huong-dan">Tôi chưa dùng AI · Làm thử ngay →</a>
+          <a class="btn" href="#module-3">✨ Module 3: AI Quản trị sau sắp xếp (DEMO + AI Skills) →</a>
           <a class="btn" href="#demo-zip">📦 Tải 6 Khối DEMO ZIP</a>
           <a class="btn" href="#assistant/prompts">12 Prompt Hiệu trưởng TH</a>
           <a class="btn" href="#assistant">Trợ lý HT (7 ngăn)</a>

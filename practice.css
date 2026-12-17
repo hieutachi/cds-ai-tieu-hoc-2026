@@ -1,0 +1,26 @@
+﻿.trylab{max-width:810px;margin:auto;color:#142d44;font-size:19px;line-height:1.58;overflow-wrap:anywhere;padding-bottom:5rem}
+.trylab.large{font-size:24px}
+.trylab :is(p,label,li,summary,select,input,button,textarea){font:inherit;color:inherit}
+.trylab :is(article,details){padding:clamp(14px,3vw,32px);background:white;border:1px solid #bccdd2;border-radius:14px;margin:16px 0}
+.trylab h1{font-size:1.65em;line-height:1.2;margin:.35em 0}
+.trylab h2{font-size:1.15em;line-height:1.4;margin:1em 0 .65em}
+.trylab :is(.tag,summary,a){color:#065951;font-weight:700}
+.trylab .tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0}
+.trylab :is(label,summary){display:block;min-height:44px;cursor:pointer}
+.trylab summary{display:list-item}
+.trylab :is(button,.next,select,textarea,input[type=number]){display:inline-block;max-width:100%;background:white;border:1px solid #21655f;color:#064e49;border-radius:9px;font-weight:650;min-height:48px;padding:10px 14px;cursor:pointer;white-space:normal}
+.trylab :is(select,textarea,.answers button){width:100%;text-align:left;margin-bottom:10px}
+.trylab :is(.next,button:hover,button[aria-pressed=true],#copy){background:#075c56;color:white}
+.trylab .paper,.trylab #response:not(:empty){white-space:pre-line;background:#eff8f5;border-left:5px solid #167469;padding:16px;margin:14px 0}
+.trylab #response:not(:empty){background:#fffae9;border-color:#a45a00}
+.trylab input[type=checkbox]{width:23px;height:23px;vertical-align:middle;accent-color:#075c56}
+.trylab input[type=number]{width:105px;margin:.4em}
+.trylab :focus-visible{outline:3px solid #be5900;outline-offset:3px}
+.trylab li{margin-bottom:14px}
+.trylab [hidden]{display:none!important}
+.navline a[aria-current=page]{box-shadow:inset 0 -4px #087067}
+@media print{
+ body:has(.trylab) :is(header,footer,nav,.navline,.skip,.copy-toast),.trylab :is(details,button,form,.tools,select,.answers,#checked),.trylab>label{display:none!important}
+ .trylab,.trylab.large{font:14pt/1.35 'Times New Roman',serif;padding:0;color:black}
+ .trylab article{padding:0;border:none}
+}

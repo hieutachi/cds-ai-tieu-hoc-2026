@@ -32,29 +32,47 @@
     .bar-fill { height:100%; background:var(--teal); }
     .bar-fill.warn { background:var(--amber); }
     .bar-fill.bad { background:var(--red); }
-    .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+    .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:16px; }
+      .tab { min-height:44px; }
+    .card { min-width:0; overflow-x:auto; }
+    .hint { display:none; }
+    @media(max-width:820px){
+      .hint { display:block; font-size:14px; }
+      .tabs { flex-direction:column; }
+      .tab { text-align:left; }
+      .card { padding:12px; }
+      .grid2 { grid-template-columns:1fr; }
+      .grid2 td,.grid2 th { padding:8px 4px; overflow-wrap:anywhere; }
+      .grid2 table { table-layout:fixed; }
+      .grid2 .tag { padding:3px; }
+      #grades { min-width:850px; }
+      #grades tr > :nth-child(2) { position:sticky; left:0; background:#f0f6ff; }
+      .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+      .kpi { padding:10px; }
+      .kpi strong { font-size:18px; }
+    }
   </style>
 </head>
 <body>
   <header>
     <div style="max-width:1120px;margin:0 auto;">
       <h1>Dashboard Hiệu trưởng sau sắp xếp · Trường TH Chu Văn An Xanh (Phường Mới)</h1>
-      <div class="sub">Quản trị 2 cơ sở (42 lớp · 1.540 HS · 100% Bán trú) · Quản trị 2 tuyến: UBND Phường mới &amp; Sở GD&amp;ĐT (Dữ liệu 100% giả lập)</div>
+      <div class="sub">Quản trị 2 cơ sở (42 lớp · 1.540 HS · 1.448 suất bán trú) · Tình huống minh họa: UBND Phường mới &amp; Sở GD&amp;ĐT (Dữ liệu 100% giả lập)</div>
     </div>
   </header>
   <div class="wrap">
     <div class="tabs">
-      <button class="tab active" onclick="setCampus('all', this)">🏫 Toàn trường (42 lớp · 2 Cơ sở)</button>
-      <button class="tab" onclick="setCampus('cs1', this)">🏢 Cơ sở 1 — Trụ sở chính (28 lớp)</button>
-      <button class="tab" onclick="setCampus('cs2', this)">🏫 Cơ sở 2 — Điểm trường mới (14 lớp)</button>
+      <button class="tab active" data-campus="all">🏫 Toàn trường (42 lớp · 2 Cơ sở)</button>
+      <button class="tab" data-campus="cs1">🏢 Cơ sở 1 — Trụ sở chính (28 lớp)</button>
+      <button class="tab" data-campus="cs2">🏫 Cơ sở 2 — Điểm trường mới (14 lớp)</button>
     </div>
 
-    <div class="kpis" id="kpiRow"></div>
+    <div class="kpis" id="kpiRow" aria-live="polite"></div>
 
     <div class="card">
-      <h2>So sánh tiến độ 5 Tổ khối theo Cơ sở (Dữ liệu 100% ẩn danh)</h2>
-      <div style="overflow-x:auto">
-        <table>
+      <h2>Tiến độ theo khối và cơ sở</h2>
+      <p class="hint">Vuốt bảng sang trái để xem thêm chỉ số và cảnh báo.</p><div style="overflow-x:auto" tabindex="0" role="region" aria-label="Tiến độ theo khối">
+        <table id="grades">
           <thead>
             <tr><th>Cơ sở</th><th>Khối</th><th>Số lớp</th><th>Sĩ số</th><th>Suất bán trú</th><th>Lệch suất/tuần</th><th>Học bạ số TT 27</th><th>HS cần phụ đạo</th><th>Cảnh báo</th></tr>
           </thead>
@@ -63,24 +81,24 @@
       </div>
     </div>
 
-    <div class="grid2">
+    <h2>Toàn trường · Không thay đổi theo bộ lọc</h2><div class="grid2">
       <div class="card">
         <h2>Dự báo Tuyển sinh lớp 1 theo địa bàn Phường mới (Cấp độ 3)</h2>
         <table>
           <thead><tr><th>Tổ dân phố mới</th><th>Năm trước</th><th>Dự kiến năm tới</th><th>Biến động</th></tr></thead>
           <tbody>
             <tr><td>TDP 01 – 04 (Địa bàn cũ)</td><td>218</td><td>224</td><td><span class="tag ok">+6 HS</span></td></tr>
-            <tr><td>TDP 05 – 06 (Sáp nhập mới)</td><td>82</td><td>190</td><td><span class="tag bad">+108 HS (+3 lớp!)</span></td></tr>
-            <tr><td><strong>Tổng dự kiến Khối 1</strong></td><td><strong>300</strong></td><td><strong>414</strong></td><td><span class="tag warn">+114 HS (Cần +3 phòng)</span></td></tr>
+            <tr><td>TDP 05 – 06 (Sáp nhập mới)</td><td>82</td><td>190</td><td><span class="tag bad">+108 HS</span></td></tr>
+            <tr><td><strong>Tổng dự kiến Khối 1</strong></td><td><strong>300</strong></td><td><strong>414</strong></td><td><span class="tag warn">+114 HS</span></td></tr>
           </tbody>
         </table>
       </div>
       <div class="card">
-        <h2>3 Quyết định Hiệu trưởng cần ký ngay đầu tuần (Cấp độ 4)</h2>
+        <h2>3 việc đề xuất để Hiệu trưởng xem xét</h2>
         <ol style="margin:0;padding-left:18px;line-height:1.6;">
-          <li><strong>Đồng bộ ngay Cơ sở 2:</strong> Áp dụng Form chốt suất bán trú 08:15 (cắt lệch 14 suất/tuần) &amp; cử 2 GV trẻ Cơ sở 1 sang hỗ trợ ký Học bạ số Khối 4–5 tại Cơ sở 2.</li>
-          <li><strong>Tờ trình gửi UBND Phường mới:</strong> Trích bảng dự báo +108 trẻ lớp 1 ở TDP 05–06 để đề xuất bổ sung 3 phòng học &amp; mở rộng bếp ăn Cơ sở 2.</li>
-          <li><strong>Báo cáo chuyên môn gửi Sở GD&amp;ĐT:</strong> Kế hoạch phụ đạo nhóm 41 HS (ẩn danh mã lớp) &amp; hoàn tất rà soát địa danh phường mới trên 100% Học bạ số.</li>
+          <li><strong>Kiểm tra bán trú:</strong> Trong 16 suất lệch mỗi tuần, 14 ở Cơ sở 2. Đối chiếu sổ bếp trước khi thử chốt lúc 08:15.</li>
+          <li><strong>Rà soát sức chứa:</strong> TDP 05–06 dự kiến tăng 108 học sinh, toàn địa bàn tăng 114. Kiểm tra phòng trống và sĩ số dự kiến trước khi đề xuất thêm phòng.</li>
+          <li><strong>Hỗ trợ chuyên môn:</strong> Xác minh nhu cầu của 41 học sinh (23 ở Cơ sở 1, 18 ở Cơ sở 2) và tiến độ học bạ số khối 4–5 tại Cơ sở 2.</li>
         </ol>
       </div>
     </div>
@@ -99,9 +117,14 @@
       { c:'cs2', cn:'Cơ sở 2', g:'Khối 5', cls:2, hs:76,  bt:72,  diff:2, hbs:68, pd:2, st:'warn', note:'Cập nhật địa danh mới' }
     ];
 
-    function setCampus(code, btn) {
-      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
+    function setCampus() {
+      const hash = location.hash.slice(1);
+      const code = ['cs1','cs2'].includes(hash) ? hash : 'all';
+      document.querySelectorAll('.tab').forEach(btn => {
+        const active = btn.dataset.campus === code;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
       const list = code === 'all' ? ROWS : ROWS.filter(r => r.c === code);
       const cls = list.reduce((s, r) => s + r.cls, 0);
       const hs = list.reduce((s, r) => s + r.hs, 0);
@@ -112,9 +135,9 @@
 
       document.getElementById('kpiRow').innerHTML = `
         <div class="kpi"><small>Quy mô đang xem</small><strong>${cls} lớp · ${hs.toLocaleString('vi-VN')} HS</strong><span class="tag ok">Bán trú: ${bt.toLocaleString('vi-VN')} suất</span></div>
-        <div class="kpi"><small>Tiến độ Học bạ số TT 27</small><strong>${hbs}%</strong><span class="tag ${hbs >= 85 ? 'ok' : 'warn'}">${hbs >= 85 ? 'Đạt tiến độ' : 'Cần hỗ trợ Cơ sở 2'}</span></div>
-        <div class="kpi"><small>Lệch suất ăn bán trú / tuần</small><strong>${diff} suất</strong><span class="tag ${diff <= 2 ? 'ok' : 'bad'}">${diff <= 2 ? 'Kiểm soát tốt' : 'Cần bật Form 08:15 ngay'}</span></div>
-        <div class="kpi"><small>HS cần hỗ trợ Toán–TV</small><strong>${pd} HS</strong><span class="tag warn">Ẩn danh 100% mã lớp</span></div>
+        <div class="kpi"><small>Tiến độ Học bạ số TT 27</small><strong>${hbs}%</strong><span class="tag ${hbs >= 85 ? 'ok' : 'warn'}">TB các dòng, không trọng số</span></div>
+        <div class="kpi"><small>Lệch suất ăn bán trú / tuần</small><strong>${diff} suất</strong><span class="tag ${diff <= 2 ? 'ok' : 'bad'}">${diff <= 2 ? 'Kiểm soát tốt' : 'Cần đối chiếu'}</span></div>
+        <div class="kpi"><small>HS cần hỗ trợ Toán–TV</small><strong>${pd} HS</strong><span class="tag warn">Tổng theo khối</span></div>
       `;
 
       document.getElementById('tbody').innerHTML = list.map(r => `
@@ -136,7 +159,11 @@
         </tr>
       `).join('');
     }
-    setCampus('all');
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.onclick = () => { location.hash = btn.dataset.campus; };
+    });
+    window.addEventListener('hashchange', setCampus);
+    setCampus();
   </script>
 </body>
 </html>
