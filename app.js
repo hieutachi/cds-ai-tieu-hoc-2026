@@ -6,6 +6,8 @@
 
   H.render = () => {
     const route = location.hash.slice(1) || 'home';
+    const day = /^viec\/([123])\/([123])$/.exec(route);
+    document.body.classList.toggle('day-mode', route === 'home' || !!day);
     const session = H.sessions.find(s => s.id === route);
     const view = document.createElement('div');
     root.replaceChildren(view);
@@ -26,6 +28,8 @@
 
     if (!H.sessions.length) {
       view.innerHTML = '<section class="panel"><h1>Chưa nạp được dữ liệu khóa học</h1><p>Hãy mở tệp <code>index.html</code> trong thư mục đầy đủ có tệp <code>course.js</code>.</p></section>';
+    } else if (route === 'home' || day) {
+      H.day(view, day);
     } else if (session) {
       H.reader(view, session);
     } else if (route === 'module-3' || route.startsWith('module-3/')) {

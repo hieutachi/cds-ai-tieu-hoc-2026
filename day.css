@@ -1,0 +1,25 @@
+﻿.day-mode :is(.mast,.navline,.mobile-dock,footer){display:none!important}
+body.day-mode{background:#f6f7f3;color:#304558;padding:0}
+.workday{max-width:900px;margin:2vh auto;font-size:clamp(18px,1.5vw,21px);line-height:1.55;overflow-wrap:anywhere}
+.workday .caption,.workday time{font-weight:750;color:#09645b;letter-spacing:.03em}
+.workday h1{font:700 clamp(30px,4vw,46px)/1.2 Georgia,serif;margin:10px 0}
+.workday h2{font-size:1.2em;margin:0 0 5px}
+.workday p{font:inherit;color:inherit;margin:10px 0 24px}
+.workday .agenda,.workday article{border:1px solid #cedad6;background:white;border-radius:16px;overflow:hidden;margin:20px 0}
+.workday section{display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:24px;padding:26px;border-bottom:1px solid #d7dfdc}
+.workday section:first-child{background:#e7f4f0}
+.workday section:last-child{border:none}
+.workday article{padding:clamp(18px,4vw,42px)}
+.workday a,.workday summary{color:#095c55;cursor:pointer;font-weight:650;padding:10px 0}
+.workday button,.workday .go,.workday textarea{display:block;background:white;color:#075c55;border:1px solid #08695e;font:inherit;font-weight:650;border-radius:10px;padding:12px 19px;cursor:pointer;text-decoration:none;text-align:left}
+.workday button,.workday textarea{width:100%;margin:12px 0}
+.workday textarea{color:#193750;font-weight:400;cursor:text}
+.workday .go{text-align:center}
+.workday article .go,.workday section:first-child .go,.workday button:hover,.workday section .go:hover{background:#075c55;color:#fff}
+.workday :focus-visible{outline:3px solid #b7510d;outline-offset:3px}
+.workday [role=status]:not(:empty){padding:14px;background:#fff5da;color:#653700}
+.workday .trail{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.workday .shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.workday table{width:100%;margin:12px 0 24px}
+.workday :is(td,th){text-align:center;font-size:1em;padding:10px;background:#edf4f2;color:#153c42}
+@media(max-width:680px){.workday{margin:0 auto}.workday section{grid-template-columns:1fr;padding:16px;gap:8px}.day-mode main{padding-top:16px}.workday .trail{gap:8px}}
