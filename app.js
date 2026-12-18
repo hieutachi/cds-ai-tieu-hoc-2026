@@ -6,7 +6,7 @@
 
   H.render = () => {
     const route = location.hash.slice(1) || 'home';
-    const day = /^viec\/([123])\/([123])$/.exec(route);
+    const day = /^viec\/(3)\/([1-4])(?:\/[1-6])?$/.exec(route) || /^viec\/([12])\/([123])$/.exec(route);
     document.body.classList.toggle('day-mode', route === 'home' || !!day);
     const session = H.sessions.find(s => s.id === route);
     const view = document.createElement('div');

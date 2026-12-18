@@ -24,3 +24,9 @@ body.day-mode{background:#f6f7f3;color:#304558;padding:0}
 .workday :is(td,th){text-align:center;font-size:1em;padding:10px;background:#edf4f2;color:#153c42}
 @media(max-width:680px){.workday{margin:0 auto}.workday section{grid-template-columns:1fr;padding:16px;gap:8px}.day-mode main{padding-top:16px}.workday .trail{gap:8px}}
 .workday blockquote{margin:16px 0;padding:16px;border-left:5px solid #08695e;background:#e7f4f0;user-select:all}.workday li{margin-bottom:12px}.workday details+h2{margin-top:22px}
+.workday .guide{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:20px 0}
+.workday .guide a{font-size:17px;padding:12px;border-radius:8px;background:#e2efeb;text-decoration:none;line-height:1.4}
+.workday .guide a[aria-current]{background:#075c55;color:white}
+.workday select{display:block;width:100%;padding:12px;font:inherit;color:#153c42;background:white;border:2px solid #08695e;border-radius:8px;margin:6px 0 12px}
+.workday article .trail{gap:10px;margin:16px 0}
+@media(max-width:700px){.workday .guide{grid-template-columns:1fr 1fr}.workday .guide a{padding:9px}.workday select{white-space:normal}}

@@ -10,29 +10,45 @@
       ['Giao việc cho tổ bán trú','Đề nghị tổ bán trú kiểm tra cơ sở 2 trước. Đối chiếu sổ báo ăn, phiếu giao nhận và danh sách nghỉ theo từng ngày. Báo cáo các chênh lệch chưa giải thích được.','Xem bảng hai cơ sở','#module-3/dashboard']]],
     ['14:00','Thực hành Google Antigravity','Mở hồ sơ trên máy, tìm sai số và tạo phiếu giao việc A4.']
   ];
+  const projects = [
+    ['Văn bản, báo cáo khẩn và công tác Đảng','Đọc công văn 02 và số liệu 03 của năm tổ khối. Lập bảng yêu cầu, hạn nộp, số liệu còn thiếu và dự thảo báo cáo khẩn. Không trộn hồ sơ Đảng.','So hạn và nơi nhận với công văn 02. Đối chiếu từng tổ với bảng 03, không coi ô trống là số 0.','Bao-cao.docx'],
+    ['Bán trú, dinh dưỡng và thu chi','Đối chiếu tháng 11 trong sổ suất ăn 01 và bảng thu chi 02. Lập bảng các khoản cần kiểm tra, ghi phép tính và chứng từ cần hỏi thêm.','Kiểm tra cùng tháng, cùng đơn vị. Tính lại một dòng và phân biệt chênh lệch với kết luận thất thoát.','Doi-chieu.xlsx'],
+    ['Phụ huynh, Zalo và an toàn dữ liệu','Đọc tình huống 01 và bảng phân quyền 03. Soạn tin cảnh báo cuộc gọi giả mạo dưới 90 từ cho phụ huynh. Tách hướng dẫn nội bộ ra riêng.','Đọc đoạn gửi phụ huynh: không có danh tính trẻ, số riêng hay đường dẫn lạ. Không tự đặt số điện thoại trường.','Canh-bao.docx'],
+    ['Chuyên môn, dự giờ và học bạ','Đọc bảng 02 lớp 4A1. Chọn ba mã học sinh đầu, soạn nhận xét ngắn gồm minh chứng, điều cần luyện và cách hỗ trợ.','Đối chiếu từng mã với dòng gốc. Bỏ nhận định thiếu minh chứng hoặc so sánh các em với nhau.','Nhan-xet.docx'],
+    ['Đội ngũ và phân công giáo viên','Đọc bảng phân công 03. Chỉ ra các việc chồng chéo, đề xuất một đầu mối chịu trách nhiệm cho từng việc và người phối hợp.','So bảng cũ với đề xuất. Mỗi việc có một người chịu trách nhiệm cuối cùng; không tự thêm tên hoặc coi đề xuất là quyết định.','Phan-cong.xlsx'],
+    ['Bảng điều hành và đề án chuyển đổi số','Đọc bảng dữ liệu 02 và khung đề án 04. Đề xuất ba ưu tiên cho 30 ngày tới, mỗi việc có số liệu gốc, người phụ trách dự kiến và cách đo.','Đối chiếu ba số liệu với bảng 02. Phân biệt hiện trạng với mục tiêu đề xuất; không tự gán kết quả đã đạt.','Ke-hoach.docx']
+  ];
   function workshop(root, step) {
-    const pages = [
-      ['Thực hành Google Antigravity',`<p>Thầy cô sẽ kiểm tra số suất ăn và tạo phiếu giao việc A4. Hãy tải hồ sơ mẫu về máy tính rồi mở trong Antigravity.</p>
-      <a class="go" download href="./resources/Thu-ky-Antigravity.zip">Tải hồ sơ thực hành ZIP</a>
-      <ol><li>Mở Tải xuống. Nhấp phải tệp vừa tải → <b>Extract All / Giải nén tất cả</b>. Trên Mac, nhấp đúp.</li>
-      <li>Mở Google Antigravity. Trong <b>Projects</b> bên trái, chọn thêm dự án từ thư mục trên máy. Nếu dùng bản IDE, chọn <b>File → Open Folder</b>.</li>
-      <li>Chọn đúng thư mục <b>ThuKy</b> chứa 01_DAU_VAO, 02_MAU và 03_KET_QUA. Không mở cả thư mục Tải xuống hoặc hồ sơ trường.</li>
-      <li>Chọn <b>New Conversation</b> (cuộc trò chuyện mới) trong dự án ThuKy. Giữ trang này mở bên cạnh.</li></ol>
-      <details><summary>Chưa có ứng dụng hoặc chỉ có điện thoại?</summary><p>Trên máy tính được phép cài, vào <a href="https://antigravity.google/" target="_blank" rel="noopener">trang Google Antigravity</a>, chọn Download cho hệ điều hành của mình, mở bộ cài rồi đăng nhập bằng tài khoản được phép. Nếu máy bị giới hạn, làm theo cặp với người đã cài; dùng điện thoại đọc hướng dẫn.</p></details>`, 'Sang phần đọc hồ sơ'],
-      ['Tìm lỗi trong bản dự thảo',`<p>Trong ô trò chuyện của Antigravity, gõ <b>@</b>, tìm <b>Du-thao.txt</b> rồi chọn tệp. Gõ tiếp câu dưới đây và bấm gửi.</p>
-      <blockquote>Đọc AGENTS.md và cả ba tệp trong 01_DAU_VAO. Nêu tên từng tệp, tính số suất báo ăn và số đã giao. Dự thảo sai ở đâu? Cho tôi xem phép tính, chưa sửa hay tạo tệp.</blockquote>
-      <details><summary>Không tìm thấy tệp?</summary><p>Kiểm tra tên dự án ThuKy và xem đã giải nén chưa. Nếu không có danh sách @, gửi nguyên câu trên. Nếu trợ lý không đọc được hai sổ, dừng lại và chọn lại đúng thư mục.</p></details>
-      <details><summary>Đã nhận trả lời? Mở để đối chiếu</summary><p>1.540 là sĩ số. Báo ăn: 978 + 470 = 1.448. Đã giao: 978 + 468 = 1.446. Chênh 2 suất ở cơ sở 2 trong ngày, chưa rõ nguyên nhân. Nếu AI trả lời khác, yêu cầu trích lại từng dòng của hai sổ.</p></details>
-      <h2>Tự giao việc bằng lời của mình</h2><p>Trong cùng cuộc trò chuyện, yêu cầu soạn nháp phiếu theo mẫu cho tổ bán trú. Tự chọn giờ nộp trước 16 giờ và nêu minh chứng cần nhận. Chưa cho tạo tệp.</p>
-      <details><summary>Gợi ý khi chưa biết viết</summary><p>Soạn nháp theo 02_MAU/Khung.html. Giao tổ bán trú đối chiếu cơ sở 2 trước, nộp bảng đối chiếu và phiếu giao nhận trước 15 giờ hôm nay. Chỉ trình nội dung ở đây.</p></details>`, 'Sang phần duyệt và in'],
-      ['Tạo phiếu và sửa ngay trên máy',`<p>So lại hai sổ, giờ nộp và người nhận. Nếu sai, nói rõ chỗ cần sửa. Khi bản nháp đã đúng, gửi trong cùng cuộc trò chuyện:</p>
-      <blockquote>Tôi duyệt. Hãy tạo duy nhất 03_KET_QUA/Phieu.html theo 02_MAU/Khung.html, giữ bố cục A4. Không chạy lệnh, không sửa nguồn. Đọc lại và báo đường dẫn.</blockquote>
-      <p>Nếu có yêu cầu cấp quyền, chỉ chấp thuận việc ghi đúng phiếu trên. Không cần cài thêm phần mềm hay mở rộng quyền.</p>
-      <ol><li>Mở thư mục <b>ThuKy → 03_KET_QUA</b> trên máy. Nhấp đúp <b>Phieu.html</b> để đọc trong trình duyệt.</li><li>Quay lại Antigravity. Tự chọn giờ khác trước 16 giờ và yêu cầu đổi hạn ngay trong tệp vừa tạo, không tạo bản mới.</li><li>Tải lại phiếu bằng Ctrl + R. Kiểm tra giờ đã đổi và thư mục chỉ có một phiếu. Bấm <b>Ctrl + P → A4 → Lưu dưới dạng PDF</b> nếu cần nộp bài. Trên Mac dùng Command thay Ctrl.</li></ol>
-      <details><summary>Không thấy sản phẩm?</summary><p>Hỏi: “Bạn đã ghi tệp hay chỉ trả lời trong chat? Kiểm tra lại đường dẫn trong dự án ThuKy.” Nếu máy không cho ghi, nhờ giảng viên hỗ trợ, không cấp quyền toàn máy.</p></details>`, 'Về trang chủ']
+    const titles=['Chọn Project','Cấp quyền cho Thư ký và chọn mô hình','Hỏi, ra lệnh (prompt)','Đọc kết quả và tiếp tục'];
+    const index=Number(location.hash.match(/^#viec\/3\/[1-4]\/([1-6])$/)?.[1] || 1)-1;
+    const [name,task,check,file]=projects[index];
+    const url=n=>`#viec/3/${n}/${index+1}`;
+    const label=`Khối 0${index+1}`;
+    const prompts=[
+      `Bạn là Thư ký số toàn năng của Hiệu trưởng Tiểu học. Đọc AGENTS.md và liệt kê tài liệu trong 01_DAU_VAO. Với ${label} – ${name}, bạn sẽ dùng tệp nào và vì sao? Chỉ trả lời trong chat, chưa ghi tệp.`,
+      `${task} Nêu tên tệp và vị trí làm căn cứ. Nếu không đọc được tệp hoặc thiếu dữ liệu, hãy hỏi tôi. Trình nháp trong chat, không sửa nguồn, không ký hay gửi.`,
+      `Kiểm tra lại bản nháp: ${check} Chỉ ra chỗ cần sửa và trình lại trong cuộc trò chuyện. Chưa tạo tệp.`,
+      `Tôi duyệt nội dung vừa kiểm tra. Chỉ tạo 03_KET_QUA/${file}, trình bày rõ để in A4. Giữ nguyên đầu vào, không ghi đè, không tạo bản phụ. Đọc lại và báo đường dẫn. Nếu không tạo được đúng định dạng, hãy nói rõ và đưa nội dung để tôi tự lưu.`
     ];
-    const [title,body,next]=pages[step-1];
-    root.innerHTML=`${step===1?'':'<a href="#home">← Trang chủ</a>'}<article><div class="caption">Google Antigravity · Bước ${step}/3 · Dữ liệu giả lập</div><h1>${title}</h1>${body}</article><div class="trail">${step>1?`<a href="#viec/3/${step-1}">← Bước trước</a>`:''}<a href="${step===3?'#home':'#viec/3/'+(step+1)}">${next} →</a></div>`;
+    const copy=(n,text)=>`<blockquote>${prompts[n]}</blockquote><button data-copy="${n}">${text}</button><div role="status"></div>`;
+    const pages=[
+      `<p>Chọn một khối để làm trên máy tính. Nếu đã có thư mục, thầy cô không cần tải lại.</p>
+       <label for="project"><b>Khối công việc</b></label><select id="project">${projects.map(([title],i)=>`<option value="${i+1}" ${i===index?'selected':''}>0${i+1} · ${title}</option>`).join('')}</select>
+       <div class="trail"><a class="go" download href="${H.projectDownloads[index]}">Tải ${label} (ZIP)</a><a download href="./resources/demo-tro-ly-so/DEMO_TRO_LY_SO_TIEU_HOC_FULL.zip">Tải trọn bộ 6 khối (ZIP)</a></div>
+       <ol><li>Trong <b>Tải xuống</b>, nhấp phải tệp ZIP → <b>Extract All / Giải nén tất cả</b>. Trên Mac, nhấp đúp.</li><li>Mở <a href="https://antigravity.google/" target="_blank" rel="noopener">Google Antigravity</a> trên máy. Ở <b>Projects</b>, chọn thêm thư mục trên máy. Nếu dùng bản IDE, chọn <b>File → Open Folder</b>.</li><li>Chọn thư mục <b>KHOI_0${index+1}…</b> chứa <b>01_DAU_VAO</b> và <b>03_KET_QUA</b>. Nếu tải cả bộ, mở thư mục con này, không chọn cả bộ.</li><li>Chọn <b>New Conversation</b> trong dự án vừa mở. Giữ trang hướng dẫn bên cạnh.</li></ol>`,
+      `<ol><li><b>Kiểm tra dự án:</b> nhìn tên thư mục trong Antigravity. Phải là KHOI_0${index+1}…, không phải cả ổ đĩa hoặc thư mục Tải xuống.</li><li><b>Cấp quyền:</b> tìm mục quyền ở ô trò chuyện. Nếu có, chọn <b>Request Review</b> (hỏi trước khi thực hiện). Yêu cầu cấp quyền có thể chỉ hiện sau khi gửi câu lệnh.</li><li>Khi được hỏi, đọc tên tệp và thao tác. Chỉ cho đọc dữ liệu mẫu của khối này. Chỉ đồng ý ghi vào <b>03_KET_QUA</b> sau khi duyệt. Từ chối nếu yêu cầu xóa, truy cập ngoài dự án hoặc chạy lệnh chưa hiểu.</li><li><b>Chọn mô hình:</b> nhìn tên mô hình dưới ô nhập. <strong>Dùng bản miễn phí (Free): giữ nguyên mặc định.</strong> Nếu có nhiều lựa chọn, bấm tên mô hình và chọn theo hướng dẫn của giảng viên. Không cần nâng cấp.</li></ol>`,
+      `<p>Prompt là lời giao việc. Gửi từng câu trong <b>cùng một cuộc trò chuyện Antigravity</b>. Bấm Sao chép → chuyển sang ứng dụng → Ctrl + V (Mac: ⌘ + V) → bấm mũi tên gửi.</p><h2>Hỏi trước để kiểm tra thư mục</h2>${copy(0,'Sao chép câu hỏi')}<p>Chờ trả lời và so tên tệp với 01_DAU_VAO. Nếu sai, quay lại bước 1. Nếu đúng, thêm yêu cầu của riêng thầy cô vào câu sau rồi gửi.</p><h2>Giao việc</h2>${copy(1,'Sao chép câu lệnh')}`,
+      `<p><b>Mở tệp gốc để đối chiếu.</b> ${check}</p><h2>Nếu chưa đúng</h2><p>Trong cuộc trò chuyện cũ, nêu chỗ sai hoặc dùng câu sau. Đọc lại bản đã sửa trước khi duyệt.</p>${copy(2,'Sao chép yêu cầu sửa')}<h2>Khi đã đúng</h2>${copy(3,'Sao chép lệnh tạo sản phẩm')}<p>Mở <b>03_KET_QUA → ${file}</b> trên máy, kiểm tra nội dung và xem trước khi in. Nếu chỉ thấy lời trả lời, hỏi: “Bạn đã lưu ở đâu? Nếu chưa lưu, hãy nói rõ.”</p><p>Muốn sửa tiếp? Nêu đúng chỗ cần sửa, yêu cầu cập nhật chính tệp đó, không tạo bản mới. Khi đổi khối, mở đúng Project và tạo cuộc trò chuyện mới.</p>`
+    ];
+    root.innerHTML=`<h1>Thực hành Google Antigravity</h1><nav class="guide" aria-label="Bốn bước thực hành">${titles.map((t,i)=>`<a href="${url(i+1)}" ${i+1===step?'aria-current="step"':''}>${i+1}. ${t}</a>`).join('')}</nav>
+      <article>${step>1?`<div class="caption">${label} · ${name}</div>`:''}<h2>Bước ${step}. ${titles[step-1]}</h2>${pages[step-1]}
+      <div class="trail">${step>1?`<a href="${url(step-1)}">← Bước trước</a>`:''}<a class="go" href="${url(step===4?1:step+1)}">${step===4?'Chọn khối khác':'Sang bước '+(step+1)} →</a></div></article>`;
+    if(step===1) root.querySelector('#project').onchange=e=>{location.hash='viec/3/1/'+e.target.value;};
+    root.querySelectorAll('[data-copy]').forEach(btn=>btn.onclick=async()=>{
+      const status=btn.nextElementSibling;
+      try{await navigator.clipboard.writeText(prompts[btn.dataset.copy]);status.textContent='Đã sao chép. Dán vào ô trò chuyện Antigravity.';}
+      catch{const range=document.createRange();range.selectNodeContents(btn.previousElementSibling);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);status.textContent='Nhấn Ctrl + C hoặc nhấn giữ đoạn đã chọn → Sao chép.';}
+    });
     if(step===1) root.insertAdjacentHTML('beforeend',`<details><summary>Kho tài liệu và thực hành nâng cao</summary><div class="shelf">${[['#viec/1/1','Xử lý công văn khẩn'],['#viec/2/1','Kiểm tra suất ăn bán trú'],['#huong-dan','8 bài cho người mới'],['#primary-lab','6 bài LAB Tiểu học'],['#module-3','Module 3 và NotebookLM'],['#module-3/dashboard','Bảng số liệu hai cơ sở'],['#module-3/builder','Xưởng tạo trợ lý'],['#demo-zip','6 bộ thực hành ZIP'],['#assistant','Trợ lý Hiệu trưởng'],['#catalog','Chương trình 8 buổi'],['#portfolio','Minh chứng'],['#profile','Hồ sơ học viên'],['./resources/module-3/mau/So-tay.pdf','Sổ tay PDF'],['./resources/index.html','Kho biểu mẫu'],['#kho','Bàn học đầy đủ']].map(([url,name])=>`<a href="${url}">${name}</a>`).join('')}</div></details>`);
   }
   H.day = (root, match) => {

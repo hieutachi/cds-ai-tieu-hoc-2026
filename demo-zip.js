@@ -126,6 +126,7 @@
     }
   ];
 
+  H.projectDownloads = PACKS.map(p => p.zip);
   H.demoZip = function (root) {
     root.innerHTML = `
       <section class="stack">
