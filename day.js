@@ -12,7 +12,7 @@
   ];
   function workshop(root, step) {
     const pages = [
-      ['Mở hồ sơ trong Antigravity',`<p>Dùng máy tính có Internet. Trang này chỉ hướng dẫn; thầy cô sẽ làm việc trong ứng dụng Google Antigravity.</p>
+      ['Thực hành Google Antigravity',`<p>Thầy cô sẽ kiểm tra số suất ăn và tạo phiếu giao việc A4. Hãy tải hồ sơ mẫu về máy tính rồi mở trong Antigravity.</p>
       <a class="go" download href="./resources/Thu-ky-Antigravity.zip">Tải hồ sơ thực hành ZIP</a>
       <ol><li>Mở Tải xuống. Nhấp phải tệp vừa tải → <b>Extract All / Giải nén tất cả</b>. Trên Mac, nhấp đúp.</li>
       <li>Mở Google Antigravity. Trong <b>Projects</b> bên trái, chọn thêm dự án từ thư mục trên máy. Nếu dùng bản IDE, chọn <b>File → Open Folder</b>.</li>
@@ -32,22 +32,17 @@
       <details><summary>Không thấy sản phẩm?</summary><p>Hỏi: “Bạn đã ghi tệp hay chỉ trả lời trong chat? Kiểm tra lại đường dẫn trong dự án ThuKy.” Nếu máy không cho ghi, nhờ giảng viên hỗ trợ, không cấp quyền toàn máy.</p></details>`, 'Về trang chủ']
     ];
     const [title,body,next]=pages[step-1];
-    root.innerHTML=`<a href="#home">← Ba việc trong ngày</a><article><div class="caption">Google Antigravity · Bước ${step}/3 · Dữ liệu giả lập</div><h1>${title}</h1>${body}</article><div class="trail">${step>1?`<a href="#viec/3/${step-1}">← Bước trước</a>`:''}<a href="${step===3?'#home':'#viec/3/'+(step+1)}">${next} →</a></div>`;
+    root.innerHTML=`${step===1?'':'<a href="#home">← Trang chủ</a>'}<article><div class="caption">Google Antigravity · Bước ${step}/3 · Dữ liệu giả lập</div><h1>${title}</h1>${body}</article><div class="trail">${step>1?`<a href="#viec/3/${step-1}">← Bước trước</a>`:''}<a href="${step===3?'#home':'#viec/3/'+(step+1)}">${next} →</a></div>`;
+    if(step===1) root.insertAdjacentHTML('beforeend',`<details><summary>Kho tài liệu và thực hành nâng cao</summary><div class="shelf">${[['#viec/1/1','Xử lý công văn khẩn'],['#viec/2/1','Kiểm tra suất ăn bán trú'],['#huong-dan','8 bài cho người mới'],['#primary-lab','6 bài LAB Tiểu học'],['#module-3','Module 3 và NotebookLM'],['#module-3/dashboard','Bảng số liệu hai cơ sở'],['#module-3/builder','Xưởng tạo trợ lý'],['#demo-zip','6 bộ thực hành ZIP'],['#assistant','Trợ lý Hiệu trưởng'],['#catalog','Chương trình 8 buổi'],['#portfolio','Minh chứng'],['#profile','Hồ sơ học viên'],['./resources/module-3/mau/So-tay.pdf','Sổ tay PDF'],['./resources/index.html','Kho biểu mẫu'],['#kho','Bàn học đầy đủ']].map(([url,name])=>`<a href="${url}">${name}</a>`).join('')}</div></details>`);
   }
   H.day = (root, match) => {
     root.className='workday';
-    if(!match){
-      root.innerHTML=`<div class="caption">Sổ tay Hiệu trưởng Tiểu học</div><h1>Một ngày làm việc cùng Thư ký số</h1>
-        <p>Thầy cô mới làm quen? Hãy bắt đầu từ việc lúc 8 giờ.</p>
-        <div class="agenda">${jobs.map(([time,title,goal],i)=>`<section><time>${time}</time><div><h2>${title}</h2>${goal}</div><a class="go" href="#viec/${i+1}/1" aria-label="Bắt đầu: ${title}">Bắt đầu →</a></section>`).join('')}</div>
-        <details><summary>Kho tài liệu và thực hành nâng cao</summary><div class="shelf">${[['#huong-dan','8 bài cho người mới'],['#primary-lab','6 bài LAB Tiểu học'],['#module-3','Module 3 và NotebookLM'],['#module-3/dashboard','Bảng số liệu hai cơ sở'],['#module-3/builder','Xưởng tạo trợ lý'],['#demo-zip','6 bộ thực hành ZIP'],['#assistant','Trợ lý Hiệu trưởng'],['#catalog','Chương trình 8 buổi'],['#portfolio','Minh chứng'],['#profile','Hồ sơ học viên'],['./resources/module-3/mau/So-tay.pdf','Sổ tay PDF'],['./resources/index.html','Kho biểu mẫu'],['#kho','Bàn học đầy đủ']].map(([url,name])=>`<a href="${url}">${name}</a>`).join('')}</div></details>`;
-      return;
-    }
+    if(!match) return workshop(root,1);
     const job=+match[1], step=+match[2];
     if(job===3) return workshop(root,step);
     const [time,title,,steps]=jobs[job-1];
     const [head,body,action,options,correct,hint]=steps[step-1];
-    root.innerHTML=`<a href="#home">← Ba việc trong ngày</a><article><div class="caption">${time} · Bước ${step}/3</div><h1>${head}</h1><p>${body}</p>
+    root.innerHTML=`<a href="#home">← Trang chủ</a><article><div class="caption">${time} · Bước ${step}/3</div><h1>${head}</h1><p>${body}</p>
       ${step<3?`<h2>${action}</h2>${options.map((o,k)=>`<button data-answer="${k}">${o}</button>`).join('')}<div role="status"></div>`:
       `<a class="go" href="${options}">${action} →</a>`}
       </article><div class="trail">${step>1?`<a href="#viec/${job}/${step-1}">← Bước trước</a>`:''}${step===3?`<a href="${job===3?'#home':`#viec/${job+1}/1`}">${job===3?'Về trang chủ':'Việc tiếp theo →'}</a>`:'Tình huống giả lập'}</div>`;
