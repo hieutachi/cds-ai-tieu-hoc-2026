@@ -23,3 +23,4 @@ body.day-mode{background:#f6f7f3;color:#304558;padding:0}
 .workday table{width:100%;margin:12px 0 24px}
 .workday :is(td,th){text-align:center;font-size:1em;padding:10px;background:#edf4f2;color:#153c42}
 @media(max-width:680px){.workday{margin:0 auto}.workday section{grid-template-columns:1fr;padding:16px;gap:8px}.day-mode main{padding-top:16px}.workday .trail{gap:8px}}
+.workday blockquote{margin:16px 0;padding:16px;border-left:5px solid #08695e;background:#e7f4f0;user-select:all}.workday li{margin-bottom:12px}.workday details+h2{margin-top:22px}
