@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trợ lý số toàn năng · Phó Hiệu trưởng Mầm non (Thực hành 3 tiếng)</title>
+  <style>
+    :root {
+      --bg: #f6f7f3;
+      --paper: #ffffff;
+      --teal: #0b5c55;
+      --teal-dark: #07443f;
+      --teal-soft: #e7f4f1;
+      --amber: #8a4300;
+      --amber-soft: #fff6e4;
+      --amber-border: #e5b76b;
+      --ink: #162b3d;
+      --muted: #475d6e;
+      --line: #cadad5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 18px/1.6 'Segoe UI', system-ui, -apple-system, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    body.large { font-size: 22px; }
+    main { max-width: 920px; margin: 0 auto; padding: 18px 16px 64px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .tag {
+      font-weight: 700; color: var(--teal); letter-spacing: .02em;
+      font-size: .92em;
+    }
+    .btn-ghost {
+      background: var(--paper); color: var(--teal); border: 2px solid var(--teal);
+      border-radius: 10px; padding: 8px 14px; font: 700 .92em inherit;
+      cursor: pointer; min-height: 44px;
+    }
+    .btn-ghost[aria-pressed="true"] { background: var(--teal); color: #fff; }
+    .hero {
+      background: var(--teal); color: #fff; border-radius: 18px;
+      padding: clamp(20px, 4vw, 34px); margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0 0 10px; font: 700 clamp(26px, 4.2vw, 38px)/1.2 Georgia, serif;
+    }
+    .hero p { margin: 0 0 18px; opacity: .95; }
+    .actions {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+    }
+    .btn-primary, .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 8px; text-decoration: none; border-radius: 11px;
+      padding: 13px 20px; font-weight: 700; min-height: 48px;
+      cursor: pointer; border: 2px solid transparent; text-align: center;
+    }
+    .btn-primary {
+      background: #fff; color: var(--teal-dark);
+    }
+    .btn-primary:hover { background: #e8f5f2; }
+    .btn-secondary {
+      background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.55);
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,.22); }
+    .meta-note {
+      margin-top: 14px; font-size: .88em; opacity: .9;
+    }
+    .gold-box {
+      background: var(--amber-soft); border: 2px solid var(--amber-border);
+      border-radius: 16px; padding: clamp(16px, 3vw, 24px); margin: 18px 0;
+    }
+    .gold-box h2 { margin: 0 0 8px; color: var(--amber); font-size: 1.2em; }
+    .steps-nav {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      margin: 20px 0 14px;
+    }
+    .steps-nav button {
+      background: #e2efec; color: var(--teal-dark); border: 2px solid transparent;
+      border-radius: 10px; padding: 12px 10px; font: 700 .92em/1.35 inherit;
+      cursor: pointer; text-align: left; min-height: 54px;
+    }
+    .steps-nav button[aria-selected="true"] {
+      background: var(--teal); color: #fff;
+    }
+    .panel {
+      background: var(--paper); border: 1px solid var(--line);
+      border-radius: 16px; padding: clamp(18px, 3.5vw, 30px); margin-bottom: 18px;
+    }
+    .panel h2 { margin: 0 0 12px; color: var(--teal-dark); font-size: 1.35em; line-height: 1.3; }
+    .panel h3 { margin: 18px 0 8px; color: var(--ink); font-size: 1.08em; }
+    .panel ol { padding-left: 24px; margin: 10px 0 16px; }
+    .panel li { margin-bottom: 11px; }
+    .demo-tabs {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 14px 0 18px;
+    }
+    .demo-tabs button {
+      background: #f2f7f6; color: var(--ink); border: 2px solid var(--line);
+      border-radius: 10px; padding: 12px 14px; font: 700 .92em/1.35 inherit;
+      text-align: left; cursor: pointer; min-height: 52px;
+    }
+    .demo-tabs button[aria-pressed="true"] {
+      background: var(--teal-soft); border-color: var(--teal); color: var(--teal-dark);
+    }
+    .demo-meta {
+      background: #f5f9f8; border-radius: 10px; padding: 12px 14px;
+      margin-bottom: 14px; font-size: .94em; color: var(--muted);
+    }
+    .demo-meta strong { color: var(--ink); }
+    pre {
+      white-space: pre-wrap; background: var(--teal-soft);
+      border-left: 5px solid var(--teal); border-radius: 8px;
+      padding: 14px 16px; margin: 10px 0 12px;
+      font: .92em/1.55 Consolas, 'Courier New', monospace; color: #0e2e30;
+      user-select: all;
+    }
+    .copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .btn-copy {
+      background: var(--teal); color: #fff; border: 0; border-radius: 10px;
+      padding: 11px 18px; font: 700 .95em inherit; cursor: pointer; min-height: 46px;
+    }
+    .btn-copy:hover { background: var(--teal-dark); }
+    .copy-msg { font-weight: 700; color: var(--teal); font-size: .92em; }
+    .step-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; margin-top: 22px; padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .btn-nav {
+      background: var(--paper); color: var(--teal); border: 2px solid var(--teal);
+      border-radius: 10px; padding: 10px 18px; font: 700 .95em inherit;
+      cursor: pointer; min-height: 46px; text-decoration: none;
+    }
+    .btn-nav.next { background: var(--teal); color: #fff; }
+    details {
+      background: var(--paper); border: 1px solid var(--line);
+      border-radius: 14px; padding: 14px 18px; margin-top: 16px;
+    }
+    summary { font-weight: 700; color: var(--teal-dark); cursor: pointer; min-height: 36px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: .92em; }
+    th, td { border: 1px solid var(--line); padding: 9px 10px; text-align: left; }
+    th { background: var(--teal-soft); color: var(--teal-dark); }
+    :focus-visible { outline: 3px solid #c25e00; outline-offset: 2px; }
+    .hidden { display: none !important; }
+    @media (max-width: 720px) {
+      .steps-nav { grid-template-columns: 1fr 1fr; }
+      .demo-tabs { grid-template-columns: 1fr; }
+      .actions a { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <div class="tag">CHUYÊN ĐỀ 3 TIẾNG · CBQL &amp; PHÓ HIỆU TRƯỞNG TRƯỜNG MẦM NON</div>
+    <button id="zoomBtn" class="btn-ghost" type="button" aria-pressed="false">A+ Chữ lớn</button>
+  </div>
+
+  <section class="hero">
+    <h1>Trợ lý số toàn năng cho Phó Hiệu trưởng Mầm non</h1>
+    <p>Thực hành trực tiếp trên <strong>Google Antigravity</strong> với 4 nhiệm vụ sát khảo sát của lớp: tổng hợp báo cáo 3 điểm trường, duyệt kế hoạch 4 khối, đối chiếu tiền ăn &amp; CSVC, rà soát minh chứng Kiểm định TT 19/2018.</p>
+    <div class="actions">
+      <a class="btn-primary" href="./TRO_LY_SO_PHO_HIEU_TRUONG_MAM_NON.zip" download>⬇ Tải Folder DEMO đầy đủ (ZIP · 330 KB)</a>
+      <a class="btn-secondary" href="./README.md" download>📄 Tải riêng tệp README.md dùng lại</a>
+      <a class="btn-secondary" href="./Mau_BaoCao_HanhChinh_ND30_MamNon.docx" download>📘 Tải mẫu Word NĐ 30/2020</a>
+    </div>
+    <div class="meta-note">Dữ liệu giả lập an toàn: Trường MN Hoa Sen Xanh · 21 nhóm, lớp · 540 trẻ · 03 điểm trường · Không chứa thông tin trẻ thật.</div>
+  </section>
+
+  <nav class="steps-nav" role="tablist" aria-label="4 bước thực hành Google Antigravity">
+    <button type="button" role="tab" data-step="1" aria-selected="true">1. Tải &amp; Chọn Project</button>
+    <button type="button" role="tab" data-step="2" aria-selected="false">2. Cấp quyền &amp; Mô hình</button>
+    <button type="button" role="tab" data-step="3" aria-selected="false">3. Chọn DEMO &amp; Ra lệnh</button>
+    <button type="button" role="tab" data-step="4" aria-selected="false">4. Đọc kết quả &amp; Copy README</button>
+  </nav>
+
+  <!-- BƯỚC 1 -->
+  <section class="panel" data-panel="1">
+    <h2>Bước 1. Tải Folder DEMO và mở Project trong Google Antigravity</h2>
+    <ol>
+      <li>Bấm nút <strong>Tải Folder DEMO đầy đủ (ZIP)</strong> màu trắng ở khung xanh phía trên.</li>
+      <li>Vào thư mục <strong>Downloads (Tải xuống)</strong>, nhấp phải vào tệp <code>TRO_LY_SO_PHO_HIEU_TRUONG_MAM_NON.zip</code> → chọn <strong>Extract All / Giải nén tất cả</strong> (trên Mac: nhấp đúp).</li>
+      <li>Mở ứng dụng <a href="https://antigravity.google/" target="_blank" rel="noopener">Google Antigravity</a> trên máy tính. Ở cột <strong>Projects</strong> bên trái, chọn thêm thư mục từ máy (hoặc <strong>File → Open Folder</strong>).</li>
+      <li>Chọn đúng thư mục <strong><code>TRO_LY_SO_PHO_HIEU_TRUONG_MAM_NON</code></strong> (bên trong có <code>README.md</code>, <code>01_DAU_VAO</code>, <code>02_MAU</code>, <code>03_KET_QUA</code>). <em>Không chọn cả ổ đĩa hay thư mục Downloads.</em></li>
+      <li>Bấm <strong>New Conversation</strong> (Cuộc trò chuyện mới) trong Project vừa mở và giữ trang này bên cạnh để sao chép câu lệnh.</li>
+    </ol>
+    <p><strong>Cô chỉ mang điện thoại/máy tính bảng?</strong> Cô vẫn xem được toàn bộ 4 bước, đọc mẫu câu lệnh và theo dõi giảng viên DEMO trực tiếp trên màn hình lớp, không cần cài đặt gì.</p>
+    <div class="step-footer">
+      <span>Xong Bước 1 là đã sẵn sàng làm việc với AI Agent</span>
+      <button type="button" class="btn-nav next" data-go="2">Sang Bước 2 →</button>
+    </div>
+  </section>
+
+  <!-- BƯỚC 2 -->
+  <section class="panel hidden" data-panel="2">
+    <h2>Bước 2. Cấp quyền an toàn cho Thư ký số &amp; Chọn mô hình</h2>
+    <ol>
+      <li><strong>Kiểm tra đúng thư mục:</strong> Nhìn tên Project ở Antigravity phải là <code>TRO_LY_SO_PHO_HIEU_TRUONG_MAM_NON</code> (chỉ chứa hồ sơ tập huấn giả lập, không có hồ sơ thật của trường).</li>
+      <li><strong>Cấp quyền (Permissions):</strong> Ở ô nhập trò chuyện, chọn chế độ <strong>Request Review</strong> (hỏi ý kiến trước khi ghi tệp hoặc chạy thao tác) để Cô kiểm soát hoàn toàn.</li>
+      <li><strong>Khi hệ thống hỏi cấp quyền:</strong>
+        <ul>
+          <li><em>Cho phép</em> đọc các tệp trong <code>01_DAU_VAO</code> và <code>02_MAU</code>.</li>
+          <li><em>Chỉ cho phép</em> tạo tệp Word/Excel vào <code>03_KET_QUA</code> <strong>sau khi Cô đã đọc và duyệt Bảng Cờ Đỏ</strong>.</li>
+          <li><em>Từ chối</em> nếu có yêu cầu xóa tệp gốc hoặc truy cập ra ngoài thư mục tập huấn.</li>
+        </ul>
+      </li>
+      <li><strong>Chọn mô hình (Model):</strong> Nhìn tên mô hình ngay dưới ô chat. <strong>Nếu dùng tài khoản miễn phí (Free), giữ nguyên mô hình mặc định</strong> — làm tốt cả 4 bài DEMO, không cần nâng cấp.</li>
+    </ol>
+    <div class="step-footer">
+      <button type="button" class="btn-nav" data-go="1">← Về Bước 1</button>
+      <button type="button" class="btn-nav next" data-go="3">Sang Bước 3 →</button>
+    </div>
+  </section>
+
+  <!-- BƯỚC 3 -->
+  <section class="panel hidden" data-panel="3">
+    <h2>Bước 3. Chọn 1 trong 4 nhiệm vụ DEMO &amp; Sao chép câu lệnh</h2>
+    <p>Chọn nhiệm vụ đúng mảng công việc của Cô rồi sao chép câu lệnh dán vào khung chat Antigravity (<code>Ctrl + V</code> trên Windows, <code>⌘ + V</code> trên Mac) và bấm gửi.</p>
+
+    <div class="demo-tabs" id="demoTabs">
+      <button type="button" data-demo="0" aria-pressed="true">DEMO 01 · Báo cáo 3 điểm trường (94,7% chọn)</button>
+      <button type="button" data-demo="1" aria-pressed="false">DEMO 02 · Duyệt kế hoạch 4 khối (PHT Chuyên môn)</button>
+      <button type="button" data-demo="2" aria-pressed="false">DEMO 03 · Tiền ăn thừa/thiếu &amp; CSVC (PHT Nuôi dưỡng)</button>
+      <button type="button" data-demo="3" aria-pressed="false">DEMO 04 · Kiểm định TT 19 &amp; Hỗ trợ GV lớn tuổi</button>
+    </div>
+
+    <div id="demoBox"></div>
+
+    <div class="step-footer">
+      <button type="button" class="btn-nav" data-go="2">← Về Bước 2</button>
+      <button type="button" class="btn-nav next" data-go="4">Sang Bước 4 →</button>
+    </div>
+  </section>
+
+  <!-- BƯỚC 4 -->
+  <section class="panel hidden" data-panel="4">
+    <h2>Bước 4. Đọc kết quả đánh giá chéo, xuất sản phẩm &amp; Nhân bản về trường</h2>
+    <ol>
+      <li><strong>Đọc Bảng Cờ Đỏ trước khi tin AI:</strong> Kiểm tra các lỗi AI vừa phát hiện (số lệch, ô trống <code>[CHƯA CÓ DỮ LIỆU]</code>, vi phạm độ tuổi/an toàn/Luật 91). AI <strong>không được bịa số</strong> thay Cô.</li>
+      <li><strong>Duyệt rồi mới xuất tệp in ấn:</strong> Sau khi chốt phương án, gửi lệnh Bước 2 (ở mục 3) để AI xuất đúng <strong>01 tệp Word (<code>.docx</code> chuẩn NĐ 30) hoặc Excel (<code>.xlsx</code> có công thức thật)</strong> vào thư mục <code>03_KET_QUA/</code>.</li>
+      <li><strong>Mở sản phẩm kiểm tra:</strong> Vào thư mục <code>03_KET_QUA</code> trên máy tính, mở tệp Word/Excel, kiểm tra lại bảng biểu và xem trước khi in A4. Nếu cần sửa câu chữ, yêu cầu AI sửa ngay trên tệp đó, không tạo thêm bản nháp rác.</li>
+      <li><strong>Quy tắc file <code>.md</code>:</strong> Nếu có tệp <code>.md</code> trong <code>04_KIEM_TRA</code>, chỉ dùng để đọc rà soát nội dung — <strong>không dùng file <code>.md</code> để in trình ký</strong>.</li>
+    </ol>
+
+    <section class="gold-box">
+      <h2>Mẹo vàng mang về trường: Copy duy nhất 01 tệp <code>README.md</code>!</h2>
+      <p>Sau buổi học, mỗi khi Cô tạo một thư mục công việc mới tại trường (VD: <em>Bao_cao_thang_12</em>, <em>Ban_tru_T01</em>, <em>Kiem_dinh_2026</em>), Cô chỉ cần <strong>copy duy nhất tệp <code>README.md</code></strong> dán vào thư mục đó, bỏ tài liệu cần xử lý vào, mở bằng Antigravity và gõ:</p>
+      <pre id="portablePrompt">Đọc README.md trước và nhận vai Trợ lý số toàn năng cho Phó Hiệu trưởng trường Mầm non. Liệt kê các tệp hiện có trong thư mục này, nêu điểm cần kiểm tra chéo và hỏi tôi muốn làm việc gì trước. Chưa tạo tệp.</pre>
+      <div class="copy-row">
+        <button type="button" class="btn-copy" onclick="copyText('portablePrompt', this)">Sao chép câu khởi động</button>
+        <span class="copy-msg" role="status"></span>
+      </div>
+      <p style="margin:0"><a href="./README.md" download style="color:var(--amber);font-weight:700">⬇ Tải riêng tệp README.md tại đây</a> (đã tích hợp sẵn vai trò PHT Mầm non, khung thông tư–nghị định, kỷ luật số liệu thật không bịa và đánh giá chéo 4 lớp).</p>
+    </section>
+
+    <div class="step-footer">
+      <button type="button" class="btn-nav" data-go="3">← Về Bước 3</button>
+      <button type="button" class="btn-nav next" data-go="1">Làm thử nhiệm vụ khác</button>
+    </div>
+  </section>
+
+  <details>
+    <summary>Xem nhanh lộ trình 3 tiếng &amp; Cấu trúc thư mục chống tệp rác</summary>
+    <table>
+      <tr><th>Khung giờ</th><th>Hoạt động trên lớp</th></tr>
+      <tr><td>00:00 – 00:40</td><td>Tư duy AI Agent, quy tắc an toàn dữ liệu trẻ (Luật 91/2025) &amp; cách dùng 1 file <code>README.md</code></td></tr>
+      <tr><td>00:40 – 01:30</td><td>Cả lớp thực hành <strong>DEMO 01</strong>: Tổng hợp báo cáo 3 điểm trường → Bắt lỗi số liệu → Xuất Word NĐ 30</td></tr>
+      <tr><td>01:30 – 02:20</td><td>Thực hành theo mảng: <strong>DEMO 02</strong> (PHT Chuyên môn) &amp; <strong>DEMO 03</strong> (PHT Nuôi dưỡng/CSVC)</td></tr>
+      <tr><td>02:20 – 03:00</td><td><strong>DEMO 04</strong> (Kiểm định TT 19 + Kèm cặp GV lớn tuổi) &amp; thực hành tự copy <code>README.md</code> sang thư mục mới</td></tr>
+    </table>
+    <p style="margin:8px 0 0"><strong>Cấu trúc thư mục sạch:</strong> <code>01_DAU_VAO</code> (chỉ đọc, giữ nguyên bản gốc) · <code>02_MAU</code> (mẫu Word NĐ 30) · <code>03_KET_QUA</code> (sản phẩm Word/Excel chính thức sau khi duyệt) · <code>04_KIEM_TRA</code> (phiếu rà soát) · <code>90_TAM</code> (tệp tạm dễ dọn).</p>
+  </details>
+</main>
+
+<script>
+const DEMOS = [
+  {
+    title: 'DEMO 01 · Tổng hợp báo cáo tháng 11 từ 03 điểm trường',
+    folder: '01_DAU_VAO/DEMO_01_BAO_CAO_3_DIEM_TRUONG/',
+    check: 'Bắt lỗi Khu B đầu văn bản ghi 155 trẻ nhưng bảng 6 lớp cộng ra 152 trẻ; phát hiện ô trống chuyên cần lớp MGL-A2 (không tự bịa); phát hiện cầu trượt Khu C gãy bậc thang cần ưu tiên an toàn.',
+    p1Label: 'Lệnh 1 — Đọc 4 tệp & Đánh giá chéo (chưa tạo tệp)',
+    p1: 'Đọc README.md và toàn bộ 4 tệp trong 01_DAU_VAO/DEMO_01_BAO_CAO_3_DIEM_TRUONG/. Thực hiện Đánh giá chéo 4 lớp: cộng lại toàn bộ sĩ số, bán trú, chuyên cần của 3 điểm trường; đối chiếu với yêu cầu công văn 112. Trình bày Bảng Cờ Đỏ các điểm lệch số, ô trống dữ liệu và nguy cơ mất an toàn. Chỉ trả lời trong khung chat, CHƯA tạo tệp.',
+    p2Label: 'Lệnh 2 — Sau khi Cô duyệt, xuất Báo cáo Word chuẩn NĐ 30/2020',
+    p2: 'Tôi duyệt phương án giữ nguyên số cộng thực tế 152 trẻ ở Khu B (ghi chú cần xác minh lại với tổ trưởng Khu B), giữ nhãn [CHƯA CÓ DỮ LIỆU] cho chuyên cần lớp MGL-A2 và đưa cầu trượt Khu C vào mục sửa chữa khẩn cấp. Hãy tạo duy nhất 01 tệp Word chuẩn NĐ 30/2020 dựa theo 02_MAU/Mau_BaoCao_HanhChinh_ND30_MamNon.docx và lưu tại 03_KET_QUA/BaoCao_Thang11_3_DiemTruong.docx. Không sửa file gốc.'
+  },
+  {
+    title: 'DEMO 02 · Duyệt kế hoạch tuần 04 khối & Gợi ý nhận xét trẻ ẩn danh',
+    folder: '01_DAU_VAO/DEMO_02_DUYET_KE_HOACH_4_KHOI/',
+    check: 'Bắt lỗi Nhà trẻ ngồi học 35 phút quá dài; MG Bé cho tập tô chữ & cộng phạm vi 10 ("tiểu học hóa"); MG Nhỡ thiếu hoạt động ngoài trời thứ Tư; MG Lớn định chụp ảnh rõ mặt + SĐT trẻ đăng Facebook cá nhân (vi phạm Luật 91/2025).',
+    p1Label: 'Lệnh 1 — Rà soát 4 kế hoạch tuần & Gợi ý nhận xét trẻ ẩn danh',
+    p1: 'Đọc README.md và 4 tệp kế hoạch tuần trong 01_DAU_VAO/DEMO_02_DUYET_KE_HOACH_4_KHOI/. Đánh giá chéo từng khối theo đúng độ tuổi Chương trình GDMN và Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15. Lập Bảng Cờ Đỏ chỉ rõ ưu điểm, điểm cần chỉnh sửa ngay và gợi ý thay thế cụ thể cho từng khối. Sau đó đọc thêm 05_TheoDoi_PhatTrien_Tre_AnDanh_MGL_A1.csv và gợi ý nhận xét mẫu cho 3 mã trẻ đầu tiên (MGL-01 đến MGL-03) không lặp khuôn. Chưa tạo tệp.',
+    p2Label: 'Lệnh 2 — Xuất Phiếu góp ý duyệt kế hoạch tuần (Word A4)',
+    p2: 'Tôi duyệt nội dung góp ý trên. Hãy tạo duy nhất 01 tệp Word trình bày rõ để in A4 gửi 4 tổ khối chuyên môn, lưu tại 03_KET_QUA/Phieu_Duyet_KeHoach_Tuan12_4_Khoi.docx. Không sửa file gốc.'
+  },
+  {
+    title: 'DEMO 03 · Đối chiếu tiền ăn thừa/thiếu tháng 11 & CSVC 03 điểm trường',
+    folder: '01_DAU_VAO/DEMO_03_BAN_TRU_TIEN_AN_VA_CSVC/',
+    check: 'Bắt lỗi lớp MGN-B1 gõ nhầm 462 vs 442 suất (+700.000 đ); lớp NT-C1 chưa chốt 2 trẻ nghỉ ốm dài ngày; tổng chi thực phẩm 382.310.000 đ so với tiền ăn thực tế 380.240.000 đ (âm quỹ đúng 2.070.000 đ); phân loại 6 hạng mục CSVC theo mức khẩn cấp TT 45/2021.',
+    p1Label: 'Lệnh 1 — Đối chiếu chéo Sổ chấm ăn, Quyết toán tiền ăn & CSVC',
+    p1: 'Đọc README.md và cả 3 tệp trong 01_DAU_VAO/DEMO_03_BAN_TRU_TIEN_AN_VA_CSVC/. Thực hiện Đánh giá chéo giữa Sổ chấm ăn thực tế với Bảng quyết toán tiền ăn theo từng lớp và Tổng chi thực phẩm. Chỉ ra chính xác lớp nào lệch suất/lệch tiền, lớp nào thiếu chốt số liệu và quỹ thực phẩm đang thừa hay âm bao nhiêu đồng (nêu rõ phép tính). Đồng thời phân loại 6 hạng mục CSVC theo 3 mức ưu tiên (Khẩn cấp theo TT 45/2021 – Trong tháng – Học kỳ II). Chưa tạo tệp.',
+    p2Label: 'Lệnh 2 — Xuất Bảng Excel đối chiếu có công thức tự động',
+    p2: 'Tôi duyệt kết quả đối chiếu. Hãy tạo 01 tệp Excel có công thức tự động (SUM/IF, không nhập cứng kết quả) lưu tại 03_KET_QUA/Bang_DoiChieu_TienAn_Thang11.xlsx, gồm 2 sheet: Đối chiếu từng lớp và Tổng hợp chênh lệch cần xác minh.'
+  },
+  {
+    title: 'DEMO 04 · Rà soát minh chứng Kiểm định TT 19/2018 & Kèm cặp GV lớn tuổi',
+    folder: '01_DAU_VAO/DEMO_04_KIEM_DINH_VA_HO_TRO_GV/',
+    check: 'Phát hiện trùng mã H3-3.1-02; minh chứng năm 2019–2020 quá chu kỳ 5 năm; thiếu biên bản PCCC/ATTP ở Khu B, Khu C; thiếu dữ liệu cân đo 2 năm gần nhất; xác định 18/62 (29,0%) Mức 1 tập trung ở Tổ Nuôi dưỡng & Khối Nhà trẻ.',
+    p1Label: 'Lệnh 1 — Rà soát chéo 16 minh chứng & Lập kế hoạch kèm cặp 1-1',
+    p1: 'Đọc README.md và 2 tệp Excel trong 01_DAU_VAO/DEMO_04_KIEM_DINH_VA_HO_TRO_GV/.\n1) Rà soát chéo danh mục minh chứng theo TT 19/2018 (chu kỳ 2021–2026): chỉ ra các mã minh chứng bị trùng, minh chứng quá hạn 5 năm, minh chứng thiếu 2 phân hiệu hoặc thiếu năm học gần nhất.\n2) Từ bảng khảo sát ẩn danh 62 CBGVNV, chỉ ra 2 bộ phận có tỷ lệ ngại CNTT cao nhất và đề xuất kế hoạch kèm cặp 1-1 thực tế trong 4 tuần (nhẹ nhàng, cầm tay chỉ việc). Chưa tạo tệp.',
+    p2Label: 'Lệnh 2 — Xuất Kế hoạch bổ sung minh chứng & Hỗ trợ đội ngũ (Word A4)',
+    p2: 'Tôi duyệt phương án rà soát và kế hoạch kèm cặp. Hãy tạo duy nhất 01 tệp Word chuẩn A4 lưu tại 03_KET_QUA/KeHoach_BoSung_MinhChung_Va_HoTro_CNTT.docx, có bảng phân công rõ người phụ trách và mốc thời gian.'
+  }
+];
+
+function renderDemo(idx) {
+  const d = DEMOS[idx];
+  document.getElementById('demoBox').innerHTML = `
+    <div class="demo-meta">
+      <div><strong>Hồ sơ đầu vào:</strong> <code>${d.folder}</code></div>
+      <div style="margin-top:6px"><strong>Điểm cần đối chiếu kiểm chứng:</strong> ${d.check}</div>
+    </div>
+    <h3>${d.p1Label}</h3>
+    <pre id="dp1"></pre>
+    <div class="copy-row">
+      <button type="button" class="btn-copy" onclick="copyText('dp1', this)">Sao chép Lệnh 1</button>
+      <span class="copy-msg" role="status"></span>
+    </div>
+    <h3>${d.p2Label}</h3>
+    <pre id="dp2"></pre>
+    <div class="copy-row">
+      <button type="button" class="btn-copy" onclick="copyText('dp2', this)">Sao chép Lệnh 2</button>
+      <span class="copy-msg" role="status"></span>
+    </div>
+  `;
+  document.getElementById('dp1').textContent = d.p1;
+  document.getElementById('dp2').textContent = d.p2;
+  document.querySelectorAll('#demoTabs button').forEach((b, i) => {
+    b.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+  });
+}
+
+function showStep(step) {
+  document.querySelectorAll('[data-panel]').forEach(p => {
+    p.classList.toggle('hidden', p.dataset.panel !== String(step));
+  });
+  document.querySelectorAll('[data-step]').forEach(b => {
+    b.setAttribute('aria-selected', b.dataset.step === String(step) ? 'true' : 'false');
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function copyText(id, btn) {
+  const text = document.getElementById(id).textContent;
+  const msg = btn.nextElementSibling;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      msg.textContent = 'Đã sao chép! Dán vào Google Antigravity (Ctrl + V).';
+      setTimeout(() => { msg.textContent = ''; }, 4000);
+    }).catch(() => fallbackSelect(id, msg));
+  } else {
+    fallbackSelect(id, msg);
+  }
+}
+
+function fallbackSelect(id, msg) {
+  const el = document.getElementById(id);
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+  msg.textContent = 'Đoạn lệnh đã được bôi đen — bấm Ctrl + C để sao chép.';
+}
+
+document.querySelectorAll('[data-step]').forEach(b => b.onclick = () => showStep(b.dataset.step));
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => showStep(b.dataset.go));
+document.querySelectorAll('#demoTabs button').forEach(b => b.onclick = () => renderDemo(Number(b.dataset.demo)));
+document.getElementById('zoomBtn').onclick = (e) => {
+  const large = document.body.classList.toggle('large');
+  e.currentTarget.setAttribute('aria-pressed', large ? 'true' : 'false');
+};
+
+renderDemo(0);
+</script>
+</body>
+</html>
